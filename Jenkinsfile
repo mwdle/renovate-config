@@ -7,6 +7,10 @@ pipeline {
         disableConcurrentBuilds()
     }
 
+    parameters {
+        booleanParam(name: 'DEBUG_LOGGING', defaultValue: false, description: 'Enable Renovate debug logging')
+    }
+
     triggers {
         cron('H H * * *')
         GenericTrigger(
@@ -25,6 +29,9 @@ pipeline {
 
     stages {
         stage('Run Renovate') {
+            environment {
+                LOG_LEVEL = "${params.DEBUG_LOGGING ? 'debug' : 'info'}"
+            }
             steps {
                 withCredentials([
                     string(credentialsId: 'renovate-github-token', variable: 'RENOVATE_GITHUB_COM_TOKEN'),
@@ -34,6 +41,7 @@ pipeline {
                     sh '''
                         export RENOVATE_HOST_RULES='[{"hostType":"docker","matchHost":"docker.io","username":"'"$DOCKER_USERNAME"'","password":"'"$DOCKER_PASSWORD"'"}]'  
                         podman-remote run --rm \
+                            --env LOG_LEVEL \
                             --env RENOVATE_AUTODISCOVER=true \
                             --env "RENOVATE_AUTODISCOVER_FILTER=${GIT_REPO:-lab/*}" \
                             --env RENOVATE_ENDPOINT=https://git.mwdle.com/api/v1 \
