@@ -27,9 +27,9 @@ pipeline {
         stage('Run Renovate') {
             steps {
                 withCredentials([
-                    string(credentialsId: 'renovate-github-com-token', variable: 'RENOVATE_GITHUB_COM_TOKEN'),
-                    string(credentialsId: 'renovate-token', variable: 'RENOVATE_TOKEN'),
-                    usernamePassword(credentialsId: 'renovate-docker-pat', passwordVariable: 'DOCKER_PASSWORD', usernameVariable: 'DOCKER_USERNAME')
+                    string(credentialsId: 'renovate-github-token', variable: 'RENOVATE_GITHUB_COM_TOKEN'),
+                    string(credentialsId: 'renovate-forgejo-token', variable: 'RENOVATE_TOKEN'),
+                    usernamePassword(credentialsId: 'renovate-dockerhub-token', passwordVariable: 'DOCKER_PASSWORD', usernameVariable: 'DOCKER_USERNAME')
                 ]) {
                     sh '''
                         export RENOVATE_HOST_RULES='[{"hostType":"docker","matchHost":"docker.io","username":"'"$DOCKER_USERNAME"'","password":"'"$DOCKER_PASSWORD"'"}]'  
