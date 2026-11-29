@@ -44,7 +44,7 @@ pipeline {
                             --env LOG_LEVEL \
                             --env RENOVATE_AUTODISCOVER=true \
                             --env "RENOVATE_AUTODISCOVER_FILTER=${GIT_REPO:-lab/*}" \
-                            --env RENOVATE_ENDPOINT=https://git.mwdle.com/api/v1 \
+                            --env RENOVATE_ENDPOINT=https://git.mikewad.com/api/v1 \
                             --env RENOVATE_GITHUB_COM_TOKEN \
                             --env RENOVATE_HOST_RULES \
                             --env 'RENOVATE_ONBOARDING_CONFIG={"extends":["local>lab/renovate-config"]}' \
