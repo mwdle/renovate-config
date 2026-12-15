@@ -62,7 +62,7 @@ pipeline {
                             --memory 2g \
                             --pids-limit 256 \
                             --cpus 1.5 \
-                            docker.io/renovate/renovate:45.17.0@sha256:c41c010c288036864f38539a119f333068bc4d015ac2329b5d1e09d7e17ecca8
+                            docker.io/renovate/renovate:45.35.2@sha256:180e4b004327273361388434e62b916fc8555e8041ff5ec1a997df9b2a9cccdb
                     '''
                 }
             }
